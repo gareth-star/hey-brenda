@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hey Brenda — Stay connected. Stay safe. Stay independent.</title>
+  <meta name="description" content="Hey Brenda is the simple, worry-free tablet made for people over 60 — communication, appointment reminders, and an emergency panic button." />
+
+  <!-- Basic social / theme -->
+  <meta name="theme-color" content="#0b1220" />
+  <meta property="og:title" content="Hey Brenda — Stay connected. Stay safe. Stay independent." />
+  <meta property="og:description" content="Hey Brenda is the simple, worry-free tablet made for people over 60 — communication, appointment reminders, and an emergency panic button." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1a2f;
+      --text:#eaf0ff;
+      --muted:#b9c7ef;
+      --line:rgba(255,255,255,.10);
+      --accent:#9bb5d6;
+      --accent2:#8fd4c1;
+      --danger:#e2a5a5;
+      --shadow: 0 12px 30px rgba(0,0,0,.35);
+      --radius: 20px;
+      --max: 1100px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      --focus: 3px solid rgba(122,167,255,.35);
+    }
+    *{box-sizing:border-box}
+    html { scroll-behavior: smooth; } /* disabled for reduced-motion below */
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 15% 0%, rgba(122,167,255,.20), transparent 60%),
+        radial-gradient(900px 500px at 85% 0%, rgba(102,227,196,.16), transparent 60%),
+        linear-gradient(180deg, #070b14 0%, var(--bg) 45%, #060a12 100%);
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 20px;}
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(7,11,20,.55);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; text-decoration:none;
+      font-weight:700; letter-spacing:.2px;
+    }
+    .logo{
+      width:34px; height:34px;
+      object-fit:contain;
+    }
+    .nav-links{display:flex; gap:14px; flex-wrap:wrap; justify-content:flex-end}
+    .nav-links a{
+      text-decoration:none; color:var(--muted);
+      font-size:14px; padding:8px 10px; border-radius:12px;
+    }
+    .nav-links a:hover{background:rgba(255,255,255,.06); color:var(--text)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.07);
+      color:var(--text);
+      padding:12px 14px;
+      border-radius:16px;
+      text-decoration:none;
+      cursor:pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,.25);
+      transition: transform .08s ease, background .2s ease, border-color .2s ease;
+      font-weight:600;
+    }
+    .btn:hover{background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.18)}
+    .btn:active{transform: translateY(1px)}
+    .btn.primary{
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      color:#0b1220;
+    }
+    .btn.primary:hover{filter:brightness(1.02)}
+    .btn.danger{
+      border-color: rgba(255,107,107,.35);
+      background: rgba(255,107,107,.12);
+    }
+
+    /* Skip link */
+    .skip-link{
+      position: absolute;
+      left: -999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .skip-link:focus {
+      left: 16px;
+      top: 16px;
+      width: auto;
+      height: auto;
+      padding: 8px 12px;
+      background: rgba(255,255,255,.06);
+      border-radius: 6px;
+      z-index: 9999;
+    }
+
+    header.hero{padding:54px 0 30px;}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:26px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns:1fr; padding-top:8px;}
+      .nav-links{display:none}
+      .nav-toggle{display:inline-flex}
+    }
+    .nav-toggle{
+      display:none;
+      background:transparent;
+      border:1px solid rgba(255,255,255,.08);
+      padding:8px 10px;
+      border-radius:12px;
+      color:var(--muted);
+      cursor:pointer;
+    }
+
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:8px 12px; border-radius:999px;
+      background: rgba(122,167,255,.10);
+      border:1px solid rgba(122,167,255,.25);
+      color: var(--muted);
+      font-size:13px;
+    }
+    .kicker b{color:var(--text)}
+    h1{
+      font-size: clamp(34px, 4.2vw, 54px);
+      line-height:1.02;
+      margin:14px 0 10px;
+      letter-spacing:-.7px;
+    }
+    .sub{
+      margin:0;
+      color: var(--muted);
+      font-size: clamp(16px, 2vw, 20px);
+      line-height:1.5;
+      max-width: 58ch;
+    }
+    .hero-actions{
+      display:flex; gap:12px; flex-wrap:wrap;
+      margin-top:18px;
+    }
+    .trust-row{
+      display:flex; gap:18px; flex-wrap:wrap;
+      margin-top:20px;
+      color: var(--muted);
+      font-size:13px;
+    }
+    .trust-row span{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px;
+      background: rgba(255,255,255,.05);
+      border:1px solid var(--line);
+      border-radius:999px;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .device{
+      padding:18px;
+      position:relative;
+      min-height: 340px;
+    }
+    .device .mock{
+      height: 100%;
+      border-radius: 18px;
+      background:
+        radial-gradient(600px 300px at 30% 20%, rgba(122,167,255,.25), transparent 55%),
+        radial-gradient(600px 300px at 70% 30%, rgba(102,227,196,.18), transparent 55%),
+        linear-gradient(180deg, rgba(15,26,47,.95), rgba(7,11,20,.95));
+      border:1px solid rgba(255,255,255,.10);
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      justify-content:space-between;
+    }
+    .mock-top{
+      display:flex; justify-content:space-between; align-items:center;
+      color: var(--muted);
+      font-size:12px;
+    }
+    .pill{
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+    }
+    .tiles{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    .tile{
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      padding:14px;
+      min-height: 90px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .tile h3{margin:0; font-size:14px}
+    .tile p{margin:0; color:var(--muted); font-size:12px; line-height:1.4}
+    .panic{
+      grid-column: 1 / -1;
+      background: rgba(255,107,107,.10);
+      border-color: rgba(255,107,107,.22);
+    }
+    .panic .big{
+      display:flex; gap:10px; align-items:center; justify-content:space-between;
+    }
+    .panic .circle{
+      width:44px; height:44px; border-radius:999px;
+      background: rgba(255,107,107,.22);
+      border:1px solid rgba(255,107,107,.35);
+      display:grid; place-items:center;
+      font-family:var(--mono);
+      font-weight:700;
+      color:#ffd6d6;
+    }
+
+    section{padding:34px 0}
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:12px; flex-wrap:wrap;
+      margin-bottom:14px;
+    }
+    h2{
+      margin:0;
+      font-size: clamp(22px, 2.5vw, 30px);
+      letter-spacing:-.3px;
+    }
+    .hint{margin:0; color:var(--muted); font-size:14px; max-width:70ch}
+    .grid-3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    @media (max-width: 900px){ .grid-3{grid-template-columns:1fr} }
+    .feature{
+      padding:16px;
+    }
+    .feature .icon{
+      width:40px; height:40px; border-radius:14px;
+      background: rgba(122,167,255,.12);
+      border:1px solid rgba(122,167,255,.22);
+      display:grid; place-items:center;
+      font-family:var(--mono);
+      color: var(--muted);
+      margin-bottom:10px;
+    }
+    .feature h3{margin:0 0 6px; font-size:16px}
+    .feature p{margin:0; color:var(--muted); font-size:14px; line-height:1.5}
+    .split{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){ .split{grid-template-columns:1fr} }
+    .list{
+      padding:16px;
+    }
+    .list ul{margin:10px 0 0; padding-left:18px; color:var(--muted)}
+    .list li{margin:8px 0; line-height:1.45}
+
+    .quote{
+      padding:16px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .quote img{
+      width:60px; height:60px; border-radius:50%;
+      object-fit:cover;
+      border:2px solid var(--line);
+    }
+    .stars{letter-spacing:2px; color:#ffd166; font-size:14px}
+    .quote p{margin:0; color:var(--text); line-height:1.55}
+    .who{color:var(--muted); font-size:13px}
+
+    .cta{
+      padding:18px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:14px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){ .cta{grid-template-columns:1fr} }
+    form{
+      display:flex; flex-direction:column; gap:10px;
+    }
+    label{font-size:13px; color:var(--muted)}
+    input, select, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      outline:none;
+      font-size:14px;
+    }
+    input::placeholder, textarea::placeholder{color:rgba(185,199,239,.65)}
+    textarea{min-height:92px; resize:vertical}
+    .fine{
+      font-size:12px;
+      color:rgba(185,199,239,.75);
+      line-height:1.4;
+      margin:0;
+    }
+    .footer{
+      padding:22px 0 40px;
+      color: rgba(185,199,239,.85);
+      font-size:12px;
+      border-top:1px solid var(--line);
+      margin-top: 22px;
+    }
+    .toast{
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      max-width: 520px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(7,11,20,.75);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      display:none;
+      gap:10px;
+      align-items:flex-start;
+      color: var(--text);
+    }
+    .toast small{color:var(--muted); display:block; margin-top:2px}
+    .toast .x{
+      margin-left:auto;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      border-radius: 12px;
+      padding: 6px 10px;
+      cursor:pointer;
+      color: var(--text);
+    }
+    .mini{
+      font-family: var(--mono);
+      font-size:12px;
+      opacity:.9;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+    }
+
+    /* focus styles */
+    :focus { outline: none; }
+    :focus-visible { outline: var(--focus); outline-offset: 3px; border-radius: 8px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <nav class="nav" aria-label="Primary navigation">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">
+        <img class="logo" src="images/logo.png" alt="Hey Brenda logo" />
+        <span>Hey Brenda</span>
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation menu">Menu</button>
+
+      <div id="primaryNav" class="nav-links" role="navigation">
+        <a href="#why">Why it works</a>
+        <a href="#features">Features</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#faq">FAQs</a>
+        <a href="#get-started">Get started</a>
+      </div>
+
+      <a class="btn primary" href="#get-started">Keep your loved one connected</a>
+    </div>
+  </nav>
+
+  <header id="top" class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="kicker">
+          <b>Made for people 60+</b> — simple, calm, and clear
+        </div>
+
+        <h1>Stay connected. <br/>Stay safe. <br/>Stay independent.</h1>
+
+        <p class="sub">
+          Hey Brenda is the worry-free tablet designed specifically for older adults —
+          with <b>simple communication</b>, <b>appointment & email reminders</b>, and a <b>one-touch emergency panic button</b>.
+          No tech frustration. Just confidence — for them and for you.
+        </p>
+
+        <img src="images/hey-brenda-tablet.jpg" alt="Hey Brenda tablet device" style="max-width:100%; height:auto; border-radius:20px; margin:20px 0;" />
+
+        <div class="hero-actions">
+          <a class="btn primary" href="#get-started">Request a demo / pricing</a>
+          <a class="btn" href="#testimonials">Read reviews</a>
+          <button class="btn danger" id="panicPreview" type="button" aria-label="Show demo of panic button flow">
+            Panic button preview
+          </button>
+        </div>
+
+        <div class="trust-row" aria-label="Trust highlights">
+          <span>✅ Designed for 60+ (not a repurposed iPad)</span>
+          <span>🔔 Built-in reminders</span>
+          <span>🆘 One-touch emergency help</span>
+        </div>
+      </div>
+
+      <div class="card device" aria-label="Device preview" aria-hidden="false">
+        <div class="mock" aria-hidden="true">
+          <div class="mock-top">
+            <span class="pill">Hey Brenda Home</span>
+            <span class="pill">Large text • Minimal options</span>
+          </div>
+
+          <div class="tiles" role="list" aria-label="Core tiles">
+            <div class="tile" role="listitem">
+              <h3>Call family</h3>
+              <p>One tap to reach the people who matter.</p>
+            </div>
+            <div class="tile" role="listitem">
+              <h3>Check messages</h3>
+              <p>Emails and updates without the confusion.</p>
+            </div>
+            <div class="tile" role="listitem">
+              <h3>Reminders</h3>
+              <p>Appointments and important tasks, on time.</p>
+            </div>
+            <div class="tile" role="listitem">
+              <h3>Daily connection</h3>
+              <p>Less loneliness. More “I’m okay.”</p>
+            </div>
+
+            <div class="tile panic" role="listitem" aria-label="Panic button tile">
+              <div class="big">
+                <div>
+                  <h3>Emergency help</h3>
+                  <p>One-touch panic button for urgent situations.</p>
+                </div>
+                <div class="circle" aria-hidden="true">SOS</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mock-top">
+            <span class="mini">Peace of mind for families</span>
+            <span class="mini">Independence with dignity</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" role="main">
+    <section id="why">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Why families choose Hey Brenda</h2>
+          <p class="hint">You’re not competing with iPads — you’re competing with worry, distance, and confusion.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card feature">
+            <div class="icon" aria-hidden="true">01</div>
+            <h3>Made for 60+, not “tech”</h3>
+            <p>Large, clear interface with minimal options — so it feels calm, not overwhelming.</p>
+          </div>
+
+          <div class="card feature">
+            <div class="icon" aria-hidden="true">02</div>
+            <h3>Reminders that actually help</h3>
+            <p>Built-in reminders for emails and medical appointments — fewer missed moments and mistakes.</p>
+          </div>
+
+          <div class="card feature">
+            <div class="icon" aria-hidden="true">03</div>
+            <h3>Safety, instantly</h3>
+            <p>A one-touch panic button for emergencies — confidence for them, relief for you.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Everything they need. Nothing they don’t.</h2>
+          <p class="hint">Simple communication, appointment reminders, and emergency help — all in one place.</p>
+        </div>
+
+        <div class="split">
+          <div class="card list">
+            <h3 style="margin:0 0 6px;">For your loved one (60+)</h3>
+            <p class="hint" style="margin:0">Designed for independence — without a learning curve.</p>
+            <ul>
+              <li>Large, high-contrast interface</li>
+              <li>Minimal choices to reduce confusion</li>
+              <li>Easy calling and messaging</li>
+              <li>Helpful prompts and reminders</li>
+            </ul>
+          </div>
+
+          <div class="card list">
+            <h3 style="margin:0 0 6px;">For you (adult child / caregiver)</h3>
+            <p class="hint" style="margin:0">Less stress — more certainty and connection.</p>
+            <ul>
+              <li>Confidence they won’t miss appointments</li>
+              <li>Reassurance they can reach help quickly</li>
+              <li>More “normal” conversations — less troubleshooting</li>
+              <li>Peace of mind, even from a distance</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Reviews from raving fans</h2>
+          <p class="hint">Real relief. Real connection. Real peace of mind.</p>
+        </div>
+
+        <div class="grid-3" role="list" aria-label="Testimonials">
+          <div class="card quote" role="listitem">
+            <img src="images/sarah-l.jpg" alt="Photo of Sarah L." />
+            <div class="stars" aria-label="Five stars">★★★★★</div>
+            <p>“I used to check my phone constantly, worried I’d missed a call. Since we got Hey Brenda, that anxiety has gone. This isn’t a tablet — it’s peace of mind.”</p>
+            <div class="who">— Sarah L., daughter of a 78-year-old mum</div>
+          </div>
+
+          <div class="card quote" role="listitem">
+            <img src="images/mark-t.jpg" alt="Photo of Mark T." />
+            <div class="stars" aria-label="Five stars">★★★★★</div>
+            <p>“Every ‘easy’ device still confused Dad. Hey Brenda was different — he turned it on and just used it. No training, no frustration.”</p>
+            <div class="who">— Mark T., caregiver and son</div>
+          </div>
+
+          <div class="card quote" role="listitem">
+            <img src="images/louise-p.jpg" alt="Photo of Louise P." />
+            <div class="stars" aria-label="Five stars">★★★★★</div>
+            <p>“The panic button alone makes it worth it. Knowing Mum can get help instantly lets me sleep at night — and she feels independent again.”</p>
+            <div class="who">— Louise P., professional & carer</div>
+          </div>
+
+          <div class="card quote" role="listitem">
+            <img src="images/james-r.jpg" alt="Photo of James R." />
+            <div class="stars" aria-label="Five stars">★★★★★</div>
+            <p>“Before Hey Brenda, every call was about problems. Now our conversations are just… normal again. We talk because we want to.”</p>
+            <div class="who">— James R., son of an 82-year-old</div>
+          </div>
+
+          <div class="card quote" role="listitem">
+            <img src="images/emma-w.jpg" alt="Photo of Emma W." />
+            <div class="stars" aria-label="Five stars">★★★★★</div>
+            <p>“It doesn’t feel like a dumbed-down iPad — it feels genuinely designed for older people. Big, clear, calm, reassuring.”</p>
+            <div class="who">— Emma W., long-distance caregiver</div>
+          </div>
+
+          <div class="card quote" role="listitem">            <img src="images/campaign-customer.jpg" alt="Photo of campaign customer" />            <div class="stars" aria-label="Five stars">★★★★★</div>
+            <p>“Setup took minutes. The reminders reduced missed appointments immediately, and the whole family feels calmer.”</p>
+            <div class="who">— “Made for Mum & Dad” campaign customer</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>FAQs</h2>
+          <p class="hint">A few quick answers families usually want before they buy.</p>
+        </div>
+
+        <div class="split">
+          <div class="card list">
+            <h3 style="margin:0 0 6px;">Is it hard to use?</h3>
+            <p class="hint" style="margin:0">No — it’s designed to feel obvious.</p>
+            <ul>
+              <li>Large text and simple choices</li>
+              <li>No “where did my app go?” problems</li>
+              <li>Built for confidence, not tech skills</li>
+            </ul>
+          </div>
+
+          <div class="card list">
+            <h3 style="margin:0 0 6px;">What does the panic button do?</h3>
+            <p class="hint" style="margin:0">It’s there for urgent situations.</p>
+            <ul>
+              <li>One tap to trigger emergency help workflow</li>
+              <li>Clear on-screen confirmation</li>
+              <li>Peace of mind for families</li>
+            </ul>
+            <p class="fine">Note: Your final production flow (who it contacts, escalation steps, etc.) should be configured to match your service policy and local requirements.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="get-started">
+      <div class="wrap">
+        <div class="card cta">
+          <div>
+            <h2 style="margin:0 0 10px;">Keep your loved one connected today</h2>
+            <p class="hint" style="margin:0 0 14px;">
+              Request a demo, pricing, or partnership info. We’ll reply with the best next step for your family.
+            </p>
+
+            <div class="trust-row" style="margin-top:0">
+              <span>📞 Friendly onboarding support</span>
+              <span>🔒 Designed for trust</span>
+              <span>💬 No-pressure help</span>
+            </div>
+          </div>
+
+          <!-- Replace this form handler with your backend (HubSpot, Mailchimp, Zapier, etc.) -->
+          <form id="leadForm" novalidate>
+            <div>
+              <label for="name">Your name</label>
+              <input id="name" name="name" placeholder="e.g., Gareth" autocomplete="name" required />
+            </div>
+
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+
+            <div>
+              <label for="relationship">Who is the tablet for?</label>
+              <select id="relationship" name="relationship" required>
+                <option value="" selected disabled>Select one</option>
+                <option>My mum</option>
+                <option>My dad</option>
+                <option>My grandparent</option>
+                <option>My partner</option>
+                <option>I’m a caregiver / professional</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="message">Anything we should know?</label>
+              <textarea id="message" name="message" placeholder="e.g., Needs appointment reminders and something very simple."></textarea>
+            </div>
+
+            <div>
+              <label>
+                <input id="consent" name="consent" type="checkbox" required />
+                I consent to be contacted about Hey Brenda (required)
+              </label>
+            </div>
+
+            <button class="btn primary" type="submit">Request demo / pricing</button>
+            <p class="fine">By submitting, you agree to be contacted about Hey Brenda. No spam — unsubscribe anytime.</p>
+          </form>
+        </div>
+
+        <div class="footer" role="contentinfo">
+          <div class="wrap" style="padding:0">
+            <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+              <div>
+                <b>Hey Brenda</b> — Peace of mind for families. Independence with dignity for seniors.
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <a href="#top" style="color:inherit; text-decoration:none;">Back to top</a>
+                <span style="opacity:.5;">•</span>
+                <a href="/privacy.html" style="color:inherit; text-decoration:none;">Privacy</a>
+                <span style="opacity:.5;">•</span>
+                <a href="/support.html" style="color:inherit; text-decoration:none;">Support</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <div>
+      <div id="toastTitle" style="font-weight:700;">Saved!</div>
+      <small id="toastBody">We’ve captured your request.</small>
+    </div>
+    <button class="x" type="button" id="toastClose" aria-label="Close notification">Close</button>
+  </div>
+
+  <script>
+    (function () {
+      // Utility: trim+sanitize minimal (demo-only)
+      function clean(str){
+        return String(str || '').trim();
+      }
+
+      // Mobile nav toggle
+      const navToggle = document.querySelector('.nav-toggle');
+      const navLinks = document.getElementById('primaryNav');
+      if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+          const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+          navToggle.setAttribute('aria-expanded', String(!expanded));
+          navLinks.style.display = expanded ? '' : 'flex';
+        });
+      }
+
+      // Smooth scrolling for in-page anchors (respect reduced motion)
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', (e) => {
+          const id = a.getAttribute('href');
+          if (!id || id === '#') return;
+          const el = document.querySelector(id);
+          if (!el) return;
+          // allow default for keyboard activation if reduced motion is requested
+          if (!prefersReducedMotion) {
+            e.preventDefault();
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            // move focus for accessibility
+            el.setAttribute('tabindex', '-1');
+            el.focus({ preventScroll: true });
+          }
+        });
+      });
+
+      // Form handling: demo-only storage, respect consent
+      const form = document.getElementById('leadForm');
+      const toast = document.getElementById('toast');
+      const toastTitle = document.getElementById('toastTitle');
+      const toastBody = document.getElementById('toastBody');
+      const toastClose = document.getElementById('toastClose');
+
+      function showToast(title, body){
+        if (toastTitle) toastTitle.textContent = title;
+        if (toastBody) toastBody.textContent = body;
+        if (toast) {
+          toast.style.display = 'flex';
+          // focus so screen readers announce
+          toast.setAttribute('tabindex', '-1');
+          toast.focus();
+        }
+      }
+      function hideToast(){ if (toast) toast.style.display = 'none'; }
+
+      if (toastClose) toastClose.addEventListener('click', hideToast);
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+
+          // Basic validation and sanitize
+          const formData = new FormData(form);
+          const data = {
+            name: clean(formData.get('name')),
+            email: clean(formData.get('email')),
+            relationship: clean(formData.get('relationship')),
+            message: clean(formData.get('message')),
+            consent: formData.get('consent') === 'on'
+          };
+
+          if (!data.consent) {
+            showToast('Consent required', 'Please confirm you consent to be contacted.');
+            return;
+          }
+
+          // Demo-only: store in localStorage (only if consent)
+          try {
+            const leads = JSON.parse(localStorage.getItem('heybrenda_leads') || '[]');
+            leads.push({ ...data, createdAt: new Date().toISOString() });
+            localStorage.setItem('heybrenda_leads', JSON.stringify(leads));
+          } catch (err) {
+            // ignore storage errors
+            console.warn('Storage error', err);
+          }
+
+          form.reset();
+          showToast("Request received", "Thanks — we’ll be in touch shortly with demo/pricing details.");
+        });
+      }
+
+      // Panic button preview (demo-only)
+      const panicPreview = document.getElementById('panicPreview');
+      if (panicPreview) {
+        panicPreview.addEventListener('click', () => {
+          showToast("Panic Button (Preview)", "Demo: In production, configure who is contacted and how escalation works.");
+        });
+      }
+
+      // Make sure nav responsive state is correct on load
+      function setupNavDisplay() {
+        if (window.innerWidth <= 900) {
+          navLinks.style.display = 'none';
+        } else {
+          navLinks.style.display = '';
+          if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
+        }
+      }
+      window.addEventListener('resize', setupNavDisplay);
+      setupNavDisplay();
+    })();
+  </script>
+</body>
+</html>
